@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Tuning Name</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #111;
+      color: #eee;
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    .hero, .card {
+      background: #1b1b1b;
+      border: 1px solid #333;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    h1, h2 {
+      margin-top: 0;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #444;
+      background: #0f0f0f;
+      color: #eee;
+      box-sizing: border-box;
+    }
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+    .full {
+      grid-column: 1 / -1;
+    }
+    button {
+      background: #fff;
+      color: #111;
+      border: 0;
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .small {
+      color: #bbb;
+      font-size: 14px;
+    }
+    @media (max-width: 700px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>Your Tuning Name</h1>
+      <p>Remote tuning for GM trucks, LS swaps, and cammed street setups.</p>
+      <p class="small">Fill out the form below with as much detail as possible so I can review your setup before tuning.</p>
+    </section>
+
+    <section class="card">
+      <h2>How It Works</h2>
+      <p>Submit your vehicle details, mod list, and current setup. I review your combo, then we start with a base file and revision process using HP Tuners logs.</p>
+    </section>
+
+    <section class="card">
+      <h2>Tuning Intake Form</h2>
+      <form action="https://formspree.io/f/YOURFORMID" method="POST">
+        <div class="grid">
+          <div>
+            <label>Full Name</label>
+            <input type="text" name="full_name" required>
+          </div>
+          <div>
+            <label>Email</label>
+            <input type="email" name="email" required>
+          </div>
+
+          <div>
+            <label>Phone</label>
+            <input type="text" name="phone">
+          </div>
+          <div>
+            <label>Preferred Contact Method</label>
+            <select name="contact_method">
+              <option>Email</option>
+              <option>Text</option>
+              <option>Phone</option>
+            </select>
+          </div>
+
+          <div>
+            <label>Year</label>
+            <input type="text" name="year">
+          </div>
+          <div>
+            <label>Make / Model</label>
+            <input type="text" name="make_model">
+          </div>
+
+          <div>
+            <label>Engine</label>
+            <input type="text" name="engine">
+          </div>
+          <div>
+            <label>Transmission</label>
+            <input type="text" name="transmission">
+          </div>
+
+          <div>
+            <label>2WD / 4WD</label>
+            <input type="text" name="drivetrain">
+          </div>
+          <div>
+            <label>Mileage</label>
+            <input type="text" name="mileage">
+          </div>
+
+          <div>
+            <label>VIN</label>
+            <input type="text" name="vin">
+          </div>
+          <div>
+            <label>ECU / PCM (if known)</label>
+            <input type="text" name="ecu_pcm">
+          </div>
+
+          <div class="full">
+            <label>Full Mod List</label>
+            <textarea name="mod_list" placeholder="Cam specs, injectors, pump, intake, MAF, headers, exhaust, converter, gearing, tire size, etc."></textarea>
+          </div>
+
+          <div>
+            <label>Fuel Type</label>
+            <input type="text" name="fuel_type" placeholder="93, E85, flex fuel, etc.">
+          </div>
+          <div>
+            <label>Wideband</label>
+            <input type="text" name="wideband" placeholder="AEM X-Series, Innovate, none, etc.">
+          </div>
+
+          <div>
+            <label>HP Tuners Device</label>
+            <input type="text" name="hpt_device" placeholder="MPVI3, MPVI4, none">
+          </div>
+          <div>
+            <label>Credits Ready?</label>
+            <select name="credits_ready">
+              <option>Yes</option>
+              <option>No</option>
+              <option>Not Sure</option>
+            </select>
+          </div>
+
+          <div class="full">
+            <label>What Are You Looking For?</label>
+            <textarea name="services_needed" placeholder="Base tune, startup tune, idle cleanup, MAF tune, VE tune, WOT, trans tuning, revisions, etc."></textarea>
+          </div>
+
+          <div class="full">
+            <label>Current Problems</label>
+            <textarea name="current_issues" placeholder="Stalling, surging, knock, rich/lean, shift issues, no start, etc."></textarea>
+          </div>
+
+          <div class="full">
+            <label>Mechanical Notes</label>
+            <textarea name="mechanical_notes" placeholder="Any leaks, codes, fuel pressure issues, misfires, recent work, known problems."></textarea>
+          </div>
+
+          <div class="full">
+            <label>Files Available</label>
+            <textarea name="files_available" placeholder="Stock file, current tune, log files, screenshots, injector data, cam card, etc."></textarea>
+          </div>
+
+          <div class="full">
+            <label>
+              <input type="checkbox" name="vehicle_sound" required>
+              I confirm the vehicle is mechanically sound to the best of my knowledge.
+            </label>
+          </div>
+
+          <div class="full">
+            <button type="submit">Submit Intake</button>
+          </div>
+        </div>
+      </form>
+    </section>
+  </div>
+</body>
+</html>
